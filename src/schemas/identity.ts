@@ -13,6 +13,8 @@ export const IdentitySchema = z.object({
         struggles_in: z.array(z.string()).describe("Environments that drain or block the user"),
     }),
     blindspots: z.array(z.string()).describe("Potential cognitive or strategic blindspots"),
+    needs_clarification: z.boolean().describe("True if the input is too vague to form a solid analysis"),
+    clarification_questions: z.array(z.string()).optional().describe("3 specific questions to ask the user if needs_clarification is true"),
 });
 
 export type Identity = z.infer<typeof IdentitySchema>;

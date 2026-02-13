@@ -42,6 +42,7 @@ export default async function DashboardPage() {
                     <div className="space-y-2 animate-pulse">
                         <p className="text-2xl font-medium">Extracting professional patterns...</p>
                         <p className="text-muted-foreground">Deconstructing your resume and behavioral signals.</p>
+                        <p className="text-sm text-yellow-500 font-medium">Expected delivery: 24-48 hours for deep analysis</p>
                     </div>
                 </div>
             );
@@ -67,6 +68,7 @@ export default async function DashboardPage() {
                     <div className="space-y-2 animate-pulse">
                         <p className="text-2xl font-medium">Solving for dominant constraints...</p>
                         <p className="text-muted-foreground">Generating high-leverage strategic options.</p>
+                        <p className="text-sm text-yellow-500 font-medium">Expected delivery: 24-48 hours for deep analysis</p>
                     </div>
                 </div>
             );
@@ -92,6 +94,7 @@ export default async function DashboardPage() {
                     <div className="space-y-2 animate-pulse">
                         <p className="text-2xl font-medium">Architecting 90-day protocol...</p>
                         <p className="text-muted-foreground">Locking in daily constraints and execution stack.</p>
+                        <p className="text-sm text-yellow-500 font-medium">Expected delivery: 24-48 hours for deep analysis</p>
                     </div>
                 </div>
             );
@@ -119,6 +122,12 @@ export default async function DashboardPage() {
                             daily_constraints: workflowData.daily_constraints,
                             tool_stack: workflowData.tool_stack
                         }} />
+                        <div className="mt-12 text-center space-y-4">
+                            <p className="text-muted-foreground">Need deeper alignment?</p>
+                            <Button variant="default" size="lg" asChild className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white border-0">
+                                <Link href="https://cal.com/clarity-call" target="_blank">Book a Clarity Call</Link>
+                            </Button>
+                        </div>
                     </div>
                 );
             }
@@ -131,6 +140,10 @@ export default async function DashboardPage() {
     return (
         <DashboardTransition status={status}>
             {content}
+            <footer className="mt-20 py-6 border-t text-center text-xs text-muted-foreground">
+                <p>DISCLAIMER: This is a structured AI-assisted analysis for educational purposes only.</p>
+                <p>Not financial or legal advice. User is responsible for final career decisions.</p>
+            </footer>
         </DashboardTransition>
     );
 }

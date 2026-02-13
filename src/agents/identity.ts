@@ -22,6 +22,12 @@ export async function analyzeIdentity(profileText: string) {
 
       **Output Constraint:**
       - Be concise, direct, and slightly critical. This is a decision-support tool, not a cheerleading squad.
+
+      **Global Guardrails:**
+      1. Do not produce generic motivational statements.
+      2. Avoid phrases like "it depends."
+      3. Limit each section to concise, structured insights.
+      4. Every recommendation must reference user data.
     `,
         prompt: `Analyze the following professional context and extract the identity structure:\n\n${profileText}`,
     });

@@ -6,6 +6,7 @@ import { generateDecision } from '@/agents/decision';
 import { generateWorkflow } from '@/agents/workflow';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { Decision } from '@/schemas/decision';
 
 export async function submitIdentityInput(formData: FormData) {
     const supabase = await createClient();
@@ -104,11 +105,13 @@ export async function selectOption(decisionId: string, optionId: string) {
 
     if (!decisionData) throw new Error('Decision not found');
 
+
+
     // FIND SELECTED OPTION
     // Note: accessing JSONB 'options' -> 'options' array. 
     // Schema: { options: [...], recommendation: ... }
-    // @ts-ignore
-    const selectedOption = decisionData.options.options.find((o: any) => o.id === optionId);
+    const decision = decisionData.options as unknown as Decision;
+    const selectedOption = decision.options.find((o) => o.id === optionId);
     if (!selectedOption) throw new Error('Option not found');
 
     // FETCH IDENTITY FOR SKILLS CONTEXT? 

@@ -24,6 +24,12 @@ export async function generateDecision(identity: Identity, constraints: string) 
       - Generate exactly 3 viable paths.
       - Pick ONE as the \`recommendation\` based on the \`dominant_constraint\`.
       - Be realistic about time horizons.
+
+      **Global Guardrails:**
+      1. Do not produce generic motivational statements.
+      2. Avoid phrases like "it depends."
+      3. Limit each section to concise, structured insights.
+      4. Every recommendation must reference user data.
     `,
         prompt: `Based on my identity and constraints, what are my 3 best career paths?`,
     });

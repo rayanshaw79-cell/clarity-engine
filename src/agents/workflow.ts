@@ -27,6 +27,12 @@ export async function generateWorkflow(
       **Output Constraint:**
       - Create a punishingly clear schedule.
       - "Daily Constraints" should be behavioral rules (e.g., "No social media before 12 PM").
+
+      **Global Guardrails:**
+      1. Do not produce generic motivational statements.
+      2. Avoid phrases like "it depends."
+      3. Limit each section to concise, structured insights.
+      4. Every recommendation must reference user data.
     `,
         prompt: `Design my 90-day execution protocol.`,
     });

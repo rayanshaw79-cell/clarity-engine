@@ -1,12 +1,13 @@
 import { z } from "zod";
 
 export const WorkflowSchema = z.object({
-    plan_90_days: z.array(z.object({
-        month: z.number().int().min(1).max(3),
+    time_period_months: z.number().int().min(1).max(12).describe("The total number of months in the execution plan"),
+    plan: z.array(z.object({
+        month: z.number().int().min(1).max(12),
         theme: z.string().describe("The primary focus of this month (e.g., 'Skill Acquisition')"),
         goal: z.string().describe("Measurable outcome for the month"),
         action_items: z.array(z.string()).describe("3-5 high-impact actions"),
-    })),
+    })).describe("Monthly sprint plan — one entry per month for the full time period"),
     weekly_routine: z.object({
         monday: z.array(z.string()),
         tuesday: z.array(z.string()),

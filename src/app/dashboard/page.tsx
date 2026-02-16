@@ -92,7 +92,7 @@ export default async function DashboardPage() {
                 <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-6 text-center">
                     <LoadingSpinner size={64} />
                     <div className="space-y-2 animate-pulse">
-                        <p className="text-2xl font-medium">Architecting 90-day protocol...</p>
+                        <p className="text-2xl font-medium">Architecting your execution protocol...</p>
                         <p className="text-muted-foreground">Locking in daily constraints and execution stack.</p>
                         <p className="text-sm text-yellow-500 font-medium">Expected delivery: 24-48 hours for deep analysis</p>
                     </div>
@@ -110,14 +110,15 @@ export default async function DashboardPage() {
                         <div className="flex justify-between items-center mb-8 px-4 border-b pb-4">
                             <div>
                                 <h1 className="text-3xl font-bold tracking-tight">Execution Mode</h1>
-                                <p className="text-muted-foreground text-sm">Your 90-day directives are locked.</p>
+                                <p className="text-muted-foreground text-sm">Your directives are locked.</p>
                             </div>
                             <Button variant="outline" asChild>
                                 <Link href="/">Sign Out / Reset</Link>
                             </Button>
                         </div>
-                        <WorkflowView workflow={workflowData.plan_90_days ? workflowData : {
-                            plan_90_days: workflowData.plan_90_days,
+                        <WorkflowView workflow={{
+                            time_period_months: workflowData.plan_90_days?.length ?? 3,
+                            plan: workflowData.plan_90_days ?? [],
                             weekly_routine: workflowData.weekly_routine,
                             daily_constraints: workflowData.daily_constraints,
                             tool_stack: workflowData.tool_stack

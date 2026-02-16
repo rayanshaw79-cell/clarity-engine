@@ -4,12 +4,14 @@ import { Workflow } from '@/schemas/workflow';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export function WorkflowView({ workflow }: { workflow: Workflow }) {
+    const totalMonths = workflow.time_period_months ?? workflow.plan.length;
+
     return (
         <div className="space-y-10 container mx-auto px-4 pb-20">
             {/* Report Header */}
             <div className="text-center mb-12 space-y-3">
                 <p className="text-xs uppercase tracking-[0.3em] font-semibold text-primary">Clarity Engine Report</p>
-                <h2 className="text-4xl font-bold tracking-tight">90-Day Execution Protocol</h2>
+                <h2 className="text-4xl font-bold tracking-tight">{totalMonths}-Month Execution Protocol</h2>
                 <p className="text-muted-foreground text-lg">Focus. Execute. Compound.</p>
                 <div className="w-16 h-0.5 bg-primary mx-auto mt-4" />
             </div>
@@ -51,14 +53,14 @@ export function WorkflowView({ workflow }: { workflow: Workflow }) {
                 </Card>
             </div>
 
-            {/* 90-Day Sprint Roadmap */}
+            {/* Sprint Roadmap — dynamic months */}
             <div className="space-y-6">
                 <div>
                     <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Timeline</p>
                     <h3 className="text-2xl font-bold tracking-tight">Sprint Roadmap</h3>
                 </div>
-                <div className="grid gap-6 md:grid-cols-3">
-                    {workflow.plan_90_days.map((month) => (
+                <div className={`grid gap-6 ${totalMonths <= 3 ? 'md:grid-cols-3' : totalMonths <= 6 ? 'md:grid-cols-3' : 'md:grid-cols-4'}`}>
+                    {workflow.plan.map((month) => (
                         <Card key={month.month} className="relative overflow-hidden group hover:border-primary/50 transition-colors">
                             <div className="absolute top-0 right-0 p-3 text-6xl font-black text-muted/10 select-none leading-none">
                                 {month.month}

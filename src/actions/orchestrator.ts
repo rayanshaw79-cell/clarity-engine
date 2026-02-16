@@ -3,7 +3,7 @@
 import { createClient } from '@/lib/supabase-server';
 import { analyzeIdentity } from '@/agents/identity';
 import { generateDecision } from '@/agents/decision';
-import { generateWorkflow } from '@/agents/workflow';
+import { generateWorkflow, type WorkflowInput } from '@/agents/workflow';
 import { revalidatePath } from 'next/cache';
 import { Decision } from '@/schemas/decision';
 
@@ -96,16 +96,22 @@ export async function submitConstraints(constraints: string, identityId: string)
     }
 }
 
-export async function selectOption(decisionId: string, optionId: string) {
+export type WorkflowConfig = {
+    timePeriodMonths: number;
+    hoursPerWeek: number;
+    monthlyBudget: number;
+};
+
+export async function selectOption(decisionId: string, optionId: string, config: WorkflowConfig) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Unauthorized');
 
-    // FETCH DECISION
+    // FETCH DECISION + IDENTITY
     const { data: decisionData } = await supabase
         .from('decisions')
-        .select('options, constraints')
+        .select('options, constraints, identity_id')
         .eq('id', decisionId)
         .single();
 
@@ -116,18 +122,36 @@ export async function selectOption(decisionId: string, optionId: string) {
     const selectedOption = decision.options.find((o) => o.id === optionId);
     if (!selectedOption) throw new Error('Option not found');
 
+    // FETCH IDENTITY for skills
+    const { data: identityData } = await supabase
+        .from('identities')
+        .select('analysis')
+        .eq('id', decisionData.identity_id)
+        .single();
+
+    const currentSkills = identityData?.analysis?.skills?.dominant ?? [];
+
     // UPDATE STATUS
     await supabase.from('profiles').update({ current_status: 'WORKFLOW_GENERATION' }).eq('id', user.id);
 
     try {
+        // Build workflow input from user config + context
+        const workflowInput: WorkflowInput = {
+            selectedOption: selectedOption.title,
+            timePeriodMonths: config.timePeriodMonths,
+            hoursPerWeek: config.hoursPerWeek,
+            monthlyBudget: config.monthlyBudget,
+            currentSkills,
+        };
+
         // RUN AGENT (instrumented)
-        const workflow = await generateWorkflow(selectedOption.title, "90 days", [], user.id);
+        const workflow = await generateWorkflow(workflowInput, user.id);
 
         // SAVE RESULT
         const { error } = await supabase.from('workflows').insert({
             user_id: user.id,
             decision_id: decisionId,
-            plan_90_days: workflow.plan_90_days,
+            plan_90_days: workflow.plan,
             weekly_routine: workflow.weekly_routine,
             daily_constraints: workflow.daily_constraints,
             tool_stack: workflow.tool_stack

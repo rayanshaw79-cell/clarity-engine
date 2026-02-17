@@ -47,14 +47,14 @@ export default function Home() {
             <Button size="lg" className="h-12 px-8 text-lg" asChild>
               <Link href="/dashboard">Start Analysis</Link>
             </Button>
-            <Button size="lg" variant="outline" className="h-12 px-8 text-lg">
-              Read the Manifesto
+            <Button size="lg" variant="outline" className="h-12 px-8 text-lg" asChild>
+              <a href="#manifesto">Read the Manifesto</a>
             </Button>
           </motion.div>
         </motion.div>
 
         {/* Features / Architecture */}
-        <div className="grid md:grid-cols-3 gap-8 mt-24 max-w-6xl w-full text-left">
+        <div id="manifesto" className="grid md:grid-cols-3 gap-8 mt-24 max-w-6xl w-full text-left scroll-mt-8">
           <FeatureCard
             delay={0.4}
             title="Identity Extraction"

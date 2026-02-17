@@ -3,6 +3,7 @@ import { IdentityForm } from '@/components/dashboard/identity-form';
 import { DecisionForm } from '@/components/dashboard/decision-form';
 import { DecisionMatrix } from '@/components/dashboard/decision-matrix';
 import { WorkflowView } from '@/components/dashboard/workflow-view';
+import { RoadmapAssistant } from '@/components/dashboard/roadmap-assistant';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { DashboardTransition } from '@/components/dashboard/dashboard-transition';
@@ -129,6 +130,7 @@ export default async function DashboardPage() {
                                 <Link href="https://cal.com/clarity-call" target="_blank">Book a Clarity Call</Link>
                             </Button>
                         </div>
+                        <RoadmapAssistant />
                     </div>
                 );
             }

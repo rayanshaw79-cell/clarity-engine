@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase-server';
 
 export type AgentLogEntry = {
     user_id: string;
-    agent_name: 'identity' | 'decision' | 'workflow';
+    agent_name: 'identity' | 'decision' | 'workflow' | 'resume';
     prompt_version: string;
     input_length: number;
     processing_time_ms: number;

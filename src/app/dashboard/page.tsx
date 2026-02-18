@@ -116,6 +116,9 @@ export default async function DashboardPage() {
                                 <h1 className="text-3xl font-bold tracking-tight">Execution Mode</h1>
                                 <p className="text-muted-foreground text-sm">Your directives are locked.</p>
                             </div>
+                            <Button variant="outline" asChild className="mr-2">
+                                <Link href="/dashboard/resume">Resume Scanner</Link>
+                            </Button>
                             <Button variant="outline" asChild>
                                 <Link href="/">Sign Out / Reset</Link>
                             </Button>

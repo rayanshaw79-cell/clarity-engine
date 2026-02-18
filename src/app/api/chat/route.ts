@@ -3,6 +3,9 @@ import { model, MODEL_CONFIG } from '@/lib/ai';
 import { ASSISTANT_SYSTEM_PROMPT } from '@/prompts/v1/assistant';
 import { createClient } from '@/lib/supabase-server';
 
+// Allow up to 60s for AI streaming (Vercel Hobby max)
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();

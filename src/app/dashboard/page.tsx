@@ -9,6 +9,9 @@ import Link from 'next/link';
 import { DashboardTransition } from '@/components/dashboard/dashboard-transition';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 
+// Allow up to 60s for AI agent calls (Vercel Hobby max)
+export const maxDuration = 60;
+
 export default async function DashboardPage() {
     const profile = await getUserProfile();
     const status = profile?.current_status;

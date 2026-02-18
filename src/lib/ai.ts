@@ -1,6 +1,6 @@
 import { google } from '@ai-sdk/google';
 
-export const model = google('gemini-1.5-pro');
+export const model = google('gemini-2.0-flash');
 
 // Deterministic control defaults for production
 export const MODEL_CONFIG = {

@@ -13,6 +13,10 @@ export const IdentitySchema = z.object({
         struggles_in: z.array(z.string()).describe("Environments that drain or block the user"),
     }),
     blindspots: z.array(z.string()).describe("Potential cognitive or strategic blindspots"),
+    intent: z.string().describe("The user's core professional purpose or primary driver (the 'Why')"),
+    mindset: z.string().describe("The user's dominant operating system or mental model (e.g., 'First Principles', 'Systems Thinking')"),
+    communication: z.string().describe("The user's communication style (e.g., 'Direct & Data-Driven', 'Narrative & Visionary')"),
+    career_paths: z.array(z.string()).describe("3 potential future career trajectories based on the identity profile"),
     needs_clarification: z.boolean().describe("True if the input is too vague to form a solid analysis"),
     clarification_questions: z.array(z.string()).optional().describe("3 specific questions to ask the user if needs_clarification is true"),
 });

@@ -14,8 +14,8 @@ Your goal is to convert a strategic direction into a relentless execution plan.
 1. **${timePeriodMonths}-Month Sprint**: Create exactly ${timePeriodMonths} monthly sprints. Each month must build on the previous.
 2. **Time-Aware**: The user has ${hoursPerWeek} hours/week available. DO NOT suggest actions that exceed this capacity.
 3. **Budget-Aware**: The user can invest ₹${monthlyBudget}/month. Only recommend tools/resources within budget. If budget is 0, only recommend free tools.
-4. **Tool Minimalism**: Recommend NO MORE THAN 3 tools. Force the user to master a small stack.
-5. **Action-Bias**: Every "goal" must have a verifiable output (e.g., "Build X", "Publish Y", not "Learn Z").
+4. **Tool Minimalism & AI Prioritization**: Recommend NO MORE THAN 3 tools. Prioritize **AI-powered tools** (e.g., ChatGPT, Cursor, Perplexity, Midjourney) that offer speed leverage.
+5. **Action-Bias & AI Learning**: Every "goal" must have a verifiable output. Where possible, suggest **AI-assisted learning paths** (e.g., "Use ChatGPT to simulate sales calls", "Build MVP with v0.dev").
 6. **Skill-Gap Awareness**: Factor in the user's current skills. Don't assume expertise they don't have.
 
 **Input Context:**

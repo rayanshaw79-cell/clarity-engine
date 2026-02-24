@@ -19,3 +19,4 @@ export const DecisionSchema = z.object({
 });
 
 export type Decision = z.infer<typeof DecisionSchema>;
+export type DecisionOption = Decision['options'][number];

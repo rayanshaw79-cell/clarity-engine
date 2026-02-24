@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Decision } from '@/schemas/decision';
+import { DecisionComparison } from '@/components/dashboard/decision-comparison';
 import { cn } from '@/lib/utils';
 
 export function DecisionMatrix({ decision, decisionId }: { decision: Decision; decisionId: string }) {
@@ -104,7 +105,9 @@ export function DecisionMatrix({ decision, decisionId }: { decision: Decision; d
                 <p className="text-sm text-muted-foreground">{decision.reasoning}</p>
             </div>
 
-            {/* Workflow Configuration Panel */}
+            {/* Career Path Comparison Table */}
+            <DecisionComparison decision={decision} />
+
             {selectedId && (
                 <Card className="border-primary/30 bg-primary/5">
                     <CardHeader>

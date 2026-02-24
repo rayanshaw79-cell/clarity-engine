@@ -6,6 +6,7 @@ import { generateDecision } from '@/agents/decision';
 import { generateWorkflow, type WorkflowInput } from '@/agents/workflow';
 import { revalidatePath } from 'next/cache';
 import { Decision } from '@/schemas/decision';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export async function submitIdentityInput(formData: FormData) {
     const supabase = await createClient();
@@ -17,6 +18,15 @@ export async function submitIdentityInput(formData: FormData) {
 
     const rawInput = formData.get('rawInput') as string;
     if (!rawInput) throw new Error('Input required');
+
+    // RATE LIMIT CHECK
+    const rateLimit = await checkRateLimit(user.id, 'identity');
+    if (!rateLimit.allowed) {
+        return {
+            success: false,
+            error: `Rate limit exceeded. Please wait ${rateLimit.retryAfterSeconds} seconds before trying again.`,
+        };
+    }
 
     // UPDATE STATUS
     await supabase.from('profiles').update({ current_status: 'ANALYZING_IDENTITY' }).eq('id', user.id);
@@ -63,6 +73,15 @@ export async function submitConstraints(constraints: string, identityId: string)
         .single();
 
     if (!identityData) throw new Error('Identity not found');
+
+    // RATE LIMIT CHECK
+    const rateLimit = await checkRateLimit(user.id, 'decision');
+    if (!rateLimit.allowed) {
+        return {
+            success: false,
+            error: `Rate limit exceeded. Please wait ${rateLimit.retryAfterSeconds} seconds before trying again.`,
+        };
+    }
 
     // UPDATE STATUS
     await supabase.from('profiles').update({ current_status: 'DECISION_GENERATION' }).eq('id', user.id);
@@ -131,6 +150,15 @@ export async function selectOption(decisionId: string, optionId: string, config:
 
     const currentSkills = identityData?.analysis?.skills?.dominant ?? [];
 
+    // RATE LIMIT CHECK
+    const rateLimitWorkflow = await checkRateLimit(user.id, 'workflow');
+    if (!rateLimitWorkflow.allowed) {
+        return {
+            success: false,
+            error: `Rate limit exceeded. Please wait ${rateLimitWorkflow.retryAfterSeconds} seconds before trying again.`,
+        };
+    }
+
     // UPDATE STATUS
     await supabase.from('profiles').update({ current_status: 'WORKFLOW_GENERATION' }).eq('id', user.id);
 
@@ -175,4 +203,32 @@ export async function selectOption(decisionId: string, optionId: string, config:
             error: 'Workflow generation hit a snag. Your selection has been saved — please try again.'
         };
     }
+}
+
+/**
+ * Resets the user's status back to AWAITING_CONSTRAINT_INPUT,
+ * preserving their identity analysis so they can re-simulate with new constraints.
+ */
+export async function resetToConstraints(identityId: string) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error('Unauthorized');
+
+    // Verify identity belongs to this user
+    const { data: identity } = await supabase
+        .from('identities')
+        .select('id')
+        .eq('id', identityId)
+        .eq('user_id', user.id)
+        .single();
+
+    if (!identity) throw new Error('Identity not found');
+
+    await supabase
+        .from('profiles')
+        .update({ current_status: 'AWAITING_CONSTRAINT_INPUT' })
+        .eq('id', user.id);
+
+    revalidatePath('/dashboard');
+    return { success: true };
 }
